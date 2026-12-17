@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX DETAILING — Оклейка полиуретаном и детейлинг</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090b0f;
+            --surface: #131720;
+            --surface-2: #1b212e;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --neon: rgba(245, 158, 11, 0.55);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* Неоновая шапка */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 15, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+            box-shadow: 0 4px 28px -6px rgba(245, 158, 11, 0.25);
+        }
+        header::before {
+            content: '';
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent 0%, #f59e0b 35%, #fbbf24 50%, #f59e0b 65%, transparent 100%);
+            box-shadow: 0 0 12px #f59e0b;
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+        .logo { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 19px; color: #fff; text-decoration: none; letter-spacing: 0.4px; }
+        .logo-badge {
+            background: var(--accent);
+            color: #000;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            box-shadow: 0 0 16px var(--neon);
+        }
+        .menu { display: flex; gap: 26px; list-style: none; }
+        .menu a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
+        .menu a:hover { color: var(--accent); text-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+        .head-right { display: flex; align-items: center; gap: 16px; }
+        .phone-link { color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; display: block; text-align: right; }
+        .live-status { font-size: 12px; color: #22c55e; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+        .live-status::before { content: ''; width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; animation: blink 1.8s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+        /* Кнопки */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none; transition: 0.2s; text-decoration: none; }
+        .btn-accent { background: var(--accent); color: #090b0f; box-shadow: 0 0 22px rgba(245, 158, 11, 0.32); }
+        .btn-accent:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 0 28px rgba(245, 158, 11, 0.5); }
+        .btn-ghost { background: var(--surface-2); color: #fff; border: 1px solid var(--border); }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Первый экран */
+        .hero { padding: 64px 0 80px; background: radial-gradient(circle at 78% 25%, rgba(245, 158, 11, 0.14), transparent 52%); border-bottom: 1px solid var(--border); }
+        .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+        .tag { display: inline-block; background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--accent); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+        h1 { font-size: clamp(32px, 4.2vw, 48px); font-weight: 800; line-height: 1.12; margin-bottom: 18px; }
+        h1 span { color: var(--accent); }
+        .hero-desc { font-size: 16px; color: #cbd5e1; margin-bottom: 28px; }
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+        .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: var(--surface); border: 1px solid var(--border); padding: 18px; border-radius: 14px; }
+        .metric strong { display: block; font-size: 18px; color: #fff; }
+        .metric span { font-size: 12px; color: var(--muted); }
+        .hero-photo-card { position: relative; background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 20px; padding: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(245, 158, 11, 0.12); }
+        .hero-photo-card img { width: 100%; height: 370px; object-fit: cover; border-radius: 14px; display: block; background: #1b212e; }
+        .photo-caption { position: absolute; bottom: 28px; left: 28px; right: 28px; background: rgba(9, 11, 15, 0.88); backdrop-filter: blur(8px); border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+        section { padding: 76px 0; }
+        .sec-head { margin-bottom: 38px; }
+        .sec-head h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; margin-bottom: 10px; }
+        .sec-head p { color: var(--muted); font-size: 16px; max-width: 620px; }
+
+        /* Кейсы */
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .case-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: 0.25s; display: flex; flex-direction: column; }
+        .case-card:hover { transform: translateY(-5px); border-color: rgba(245, 158, 11, 0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+        .case-img { width: 100%; height: 215px; object-fit: cover; display: block; background: #1b212e; }
+        .case-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .case-label { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; display: block; }
+        .case-body h3 { font-size: 18px; margin-bottom: 8px; }
+        .case-body p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+        .case-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; }
+
+        /* Шторка До/После */
+        .ba-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 32px; }
+        .ba-box { position: relative; width: 100%; height: 340px; border-radius: 14px; overflow: hidden; cursor: ew-resize; user-select: none; background: #1b212e; }
+        .ba-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ba-top-img { clip-path: inset(0 50% 0 0); filter: contrast(0.78) brightness(0.72) sepia(0.18); }
+        .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--accent); box-shadow: 0 0 10px var(--accent); pointer-events: none; }
+        .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #000; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
+        .ba-badge { position: absolute; top: 14px; background: rgba(9,11,15,0.82); padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+
+        /* Конструктор оклейки */
+        .config-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 34px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; }
+        .car-stage { background: #0c0f14; border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+        .tabs { display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 18px; }
+        .tab-btn { padding: 8px 16px; border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; border-radius: 8px; cursor: pointer; }
+        .tab-btn.active { background: var(--accent); color: #000; }
+        .car-part { fill: #262e3d; stroke: #475569; stroke-width: 1.5; cursor: pointer; transition: 0.2s; }
+        .car-part:hover { fill: #334155; }
+        .car-part.selected { fill: rgba(245, 158, 11, 0.38); stroke: var(--accent); stroke-width: 2; }
+        .presets { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+        .chip { padding: 7px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .chip:hover { border-color: var(--accent); }
+        .selected-list { list-style: none; margin: 16px 0 22px; min-height: 150px; max-height: 210px; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; }
+        .selected-list li { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+        .selected-list li span:last-child { color: var(--accent); font-weight: 700; }
+        .total-line { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+        .total-num { font-size: 34px; font-weight: 800; }
+
+        /* Отзывы и модалка */
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+        .rev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .stars { color: var(--accent); letter-spacing: 2px; }
+        .rev-source { font-size: 12px; background: var(--surface-2); padding: 4px 10px; border-radius: 6px; color: var(--muted); }
+        .rev-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+        footer { background: #06080b; border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 14px; }
+        .foot-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
+        .modal-bg.active { display: flex; }
+        .modal { background: var(--surface); border: 1px solid var(--border); width: 100%; max-width: 420px; border-radius: 18px; padding: 28px; position: relative; }
+        .close { position: absolute; top: 14px; right: 14px; background: var(--surface-2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+        .input { width: 100%; padding: 14px; background: #090b0f; border: 1px solid var(--border); border-radius: 10px; color: #fff; font-size: 15px; margin-bottom: 14px; font-family: inherit; }
+        .input:focus { outline: none; border-color: var(--accent); }
+
+        @media (max-width: 900px) {
+            .hero-grid, .cases-grid, .ba-grid, .config-wrap, .reviews-grid, .hero-metrics { grid-template-columns: 1fr; }
+            .menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav">
+        <a href="#" class="logo"><span class="logo-badge">A</span> APEX DETAILING</a>
+        <ul class="menu">
+            <li><a href="#cases">Примеры работ</a></li>
+            <li><a href="#before-after">До / После</a></li>
+            <li><a href="#configurator">Конструктор цены</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+        </ul>
+        <div class="head-right">
+            <div>
+                <a href="tel:+79998887766" class="phone-link">+7 (999) 888-77-66</a>
+                <span class="live-status">1 бокс свободен на завтра</span>
+            </div>
+            <button class="btn btn-accent" onclick="openModal('Запись на осмотр авто', 'Мастер проверит ЛКП толщиномером и рассчитает точную смету.')">Записаться</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="tag">Официальные плёнки Llumar, SunTek, Hexis</span>
+            <h1>Бронирование кузова <span>полиуретановой плёнкой</span> с подворотом краёв</h1>
+            <p class="hero-desc">Защищаем новый автомобиль от сколов, пескоструя и зимних реагентов. Разбираем элементы аккуратно без поломки клипс, не режем лак на кузове.</p>
+            <div class="hero-btns">
+                <a href="#configurator" class="btn btn-accent">Собрать пакет защиты</a>
+                <button class="btn btn-ghost" onclick="openModal('Расчёт по модели авто', 'Напишите марку и год машины — отправим смету в Telegram или WhatsApp.')">Узнать цену на моё авто</button>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric"><strong>200 мкм</strong><span>Толщина полиуретана</span></div>
+                <div class="metric"><strong>5 лет</strong><span>Гарантия от пожелтения</span></div>
+                <div class="metric"><strong>Фото 24/7</strong><span>Отчёт каждого этапа</span></div>
+            </div>
+        </div>
+        <div class="hero-photo-card">
+            <img src="img/hero.jpg" alt="Синяя BMW после детейлинга">
+            <div class="photo-caption">
+                <div>
+                    <strong style="display:block; font-size:14px;">BMW M-Series • Осмотр и защита</strong>
+                    <span style="font-size:12px; color:var(--muted);">Оклейка зон риска глянцевым полиуретаном</span>
+                </div>
+                <span style="background:var(--accent); color:#000; font-weight:800; font-size:12px; padding:4px 10px; border-radius:6px;">210 мкм</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cases">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Свежие работы из нашего бокса</h2>
+            <p>Реальные автомобили клиентов, которые выехали от нас с защитой кузова на этой неделе.</p>
+        </div>
+        <div class="cases-grid">
+            <div class="case-card">
+                <img class="case-img" src="img/bmw.jpg" alt="BMW 5 Series">
+                <div class="case-body">
+                    <div>
+                        <span class="case-label">Зона риска + керамика</span>
+                        <h3>BMW 5 Series (G30)</h3>
+                        <p>Оклеили переднюю часть глянцевым полиуретаном, остальной кузов покрыли керамикой в 2 слоя.</p>
+                    </div>
+                    <div class="case-meta">
+                        <span>Срок: <strong>2 дня</strong></span>
+                        <span style="color:var(--accent); font-weight:800;">74 000 ₽</span>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card">
+                <img class="case-img" src="img/mercedes.jpg" alt="Mercedes GLE">
+                <div class="case-body">
+                    <div>
+                        <span class="case-label">Полный кузов в полиуретан</span>
+                        <h3>Mercedes-Benz GLE Coupe</h3>
+                        <p>Полная оклейка кузова с подворотом краёв + бронирование лобового стекла и стоек салона.</p>
+                    </div>
+                    <div class="case-meta">
+                        <span>Срок: <strong>4 дня</strong></span>
+                        <span style="color:var(--accent); font-weight:800;">195 000 ₽</span>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card">
+                <img class="case-img" src="img/porsche.jpg" alt="Porsche 911">
+                <div class="case-body">
+                    <div>
+                        <span class="case-label">Полировка + Llumar</span>
+                        <h3>Porsche 911 Carrera 4S</h3>
+                        <p>Восстановительная полировка в 3 прохода, полная оклейка кузова и консервация кожи в салоне.</p>
+                    </div>
+                    <div class="case-meta">
+                        <span>Срок: <strong>5 дней</strong></span>
+                        <span style="color:var(--accent); font-weight:800;">220 000 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="before-after">
+    <div class="container">
+        <div class="ba-grid">
+            <div class="ba-box" id="baBox">
+                <img src="img/polish.jpg" alt="После полировки">
+                <img class="ba-top-img" id="baTop" src="img/polish.jpg" alt="До полировки">
+                <span class="ba-badge" style="left:14px;">До полировки (паутинка)</span>
+                <span class="ba-badge" style="right:14px; background:var(--accent); color:#000;">После (керамика 2 слоя)</span>
+                <div class="ba-divider" id="baLine"><div class="ba-knob">↔</div></div>
+            </div>
+            <div>
+                <span class="tag">Потяните ползунок на фото</span>
+                <h2 style="font-size:28px; margin-bottom:14px;">Возвращаем зеркальный блеск нового авто</h2>
+                <p style="color:var(--muted); margin-bottom:20px;">Перед оклейкой или нанесением керамики проводим мягкую коррекцию лака пастами Koch Chemie. Убираем до 90% царапин от моек, сохраняя заводскую толщину ЛКП.</p>
+                <button class="btn btn-accent" onclick="openModal('Запись на полировку и керамику', 'Оставьте телефон — согласуем удобный день приёмки авто.')">Записаться на полировку</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="configurator">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Интерактивный конструктор оклейки</h2>
+            <p>Нажимайте на детали кузова на схеме или выберите готовый пакет — цена пересчитается автоматически.</p>
+        </div>
+        <div class="config-wrap">
+            <div class="car-stage">
+                <div class="tabs">
+                    <button class="tab-btn active" data-mult="1">Седан / Хэтчбек</button>
+                    <button class="tab-btn" data-mult="1.15">Кроссовер</button>
+                    <button class="tab-btn" data-mult="1.3">Внедорожник</button>
+                </div>
+                <div style="max-width: 280px; margin: 0 auto;">
+                    <svg viewBox="0 0 260 440" width="100%" height="auto">
+                        <path class="car-part selected" data-id="bumper" data-name="Передний бампер" data-price="18000" d="M 55,40 Q 130,15 205,40 L 195,62 Q 130,45 65,62 Z" />
+                        <path class="car-part selected" data-id="lights" data-name="Оптика (2 фары + ПТФ)" data-price="6500" d="M 52,46 L 78,56 L 72,72 L 48,64 Z M 208,46 L 182,56 L 188,72 L 212,64 Z" />
+                        <path class="car-part selected" data-id="hood" data-name="Капот целиком" data-price="21000" d="M 68,65 Q 130,50 192,65 L 184,145 Q 130,138 76,145 Z" />
+                        <path class="car-part selected" data-id="fenders" data-name="Передние крылья (2 шт.)" data-price="19000" d="M 46,68 L 65,68 L 73,146 L 44,155 Z M 214,68 L 195,68 L 187,146 L 216,155 Z" />
+                        <path fill="#111827" stroke="#374151" d="M 76,148 Q 130,141 184,148 L 176,195 Q 130,190 84,195 Z" />
+                        <path class="car-part selected" data-id="mirrors" data-name="Корпуса зеркал (2 шт.)" data-price="4000" d="M 32,162 L 50,162 L 50,178 L 32,175 Z M 228,162 L 210,162 L 210,178 L 228,175 Z" />
+                        <path class="car-part" data-id="roof" data-name="Крыша (или полоса + люк)" data-price="18000" d="M 84,198 Q 130,193 176,198 L 174,310 Q 130,315 86,310 Z" />
+                        <path class="car-part" data-id="doors" data-name="Все 4 двери" data-price="42000" d="M 44,160 L 73,152 L 82,312 L 44,305 Z M 216,160 L 187,152 L 178,312 L 216,305 Z" />
+                        <path fill="#111827" stroke="#374151" d="M 86,313 Q 130,318 174,313 L 182,355 Q 130,360 78,355 Z" />
+                        <path class="car-part" data-id="rearfenders" data-name="Задние крылья + стойки" data-price="26000" d="M 44,308 L 82,315 L 75,385 L 46,380 Z M 216,308 L 178,315 L 185,385 L 214,380 Z" />
+                        <path class="car-part" data-id="trunk" data-name="Крышка багажника" data-price="15000" d="M 78,358 Q 130,363 182,358 L 188,392 Q 130,398 72,392 Z" />
+                        <path class="car-part" data-id="rearbumper" data-name="Задний бампер" data-price="18000" d="M 48,384 L 72,395 Q 130,402 188,395 L 212,384 L 204,412 Q 130,425 56,412 Z" />
+                    </svg>
+                </div>
+                <div class="presets">
+                    <button class="chip" onclick="applyPreset('risk')">Пакет «Зона риска»</button>
+                    <button class="chip" onclick="applyPreset('full')">Весь кузов</button>
+                    <button class="chip" onclick="applyPreset('clear')">Сбросить</button>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-size: 21px;">Выбранные зоны оклейки:</h3>
+                <ul class="selected-list" id="selectedList"></ul>
+                <div class="total-line">
+                    <span style="color: var(--muted); font-size: 14px;">Итого под ключ:</span>
+                    <span class="total-num" id="totalPrice">68 500 ₽</span>
+                </div>
+                <button class="btn btn-accent" style="width: 100%;" onclick="submitConfig()">Зафиксировать эту цену</button>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="reviews">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Отзывы реальных автовладельцев</h2>
+            <p>Рейтинг студии 4.9 на основе 140+ оценок на картах.</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="rev-card">
+                <div class="rev-top"><span class="stars">★★★★★</span><span class="rev-source">Яндекс Карты</span></div>
+                <p>Забирал новый Geely Monjaro прямо из салона и сразу пригнал сюда на «зону риска». Сделали за день, подвороты идеальные, плёнку вообще не видно.</p>
+                <strong style="font-size:13px;">Алексей К. • Geely Monjaro</strong>
+            </div>
+            <div class="rev-card">
+                <div class="rev-top"><span class="stars">★★★★★</span><span class="rev-source">2ГИС</span></div>
+                <p>Понравилось, что каждый день кидали фотки в телегу: как помыли, как сняли ручки, как клеят. Через 10 дней приехал на бесплатный осмотр — всё чётко.</p>
+                <strong style="font-size:13px;">Дмитрий В. • Audi Q5</strong>
+            </div>
+            <div class="rev-card">
+                <div class="rev-top"><span class="stars">★★★★★</span><span class="rev-source">Авито</span></div>
+                <p>Делал полировку и керамику на чёрной Camry. Убрали всю паутинку от моек, машина горит как зеркало. Цена не выросла ни на рубль от расчёта.</p>
+                <strong style="font-size:13px;">Сергей М. • Toyota Camry</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container foot-wrap">
+        <div><strong style="color: #fff;">APEX DETAILING</strong> • Ежедневно с 10:00 до 21:00</div>
+        <div><a href="tel:+79998887766" style="color: #fff; font-weight: 700; text-decoration: none;">+7 (999) 888-77-66</a></div>
+    </div>
+</footer>
+
+<div class="modal-bg" id="modalBg">
+    <div class="modal">
+        <button class="close" onclick="closeModal()">×</button>
+        <h3 id="mTitle" style="margin-bottom: 8px;">Запись в студию</h3>
+        <p id="mSub" style="font-size: 13px; color: var(--muted); margin-bottom: 18px;"></p>
+        <form id="leadForm" onsubmit="sendLead(event)">
+            <input type="text" class="input" placeholder="Ваше имя и модель авто" required>
+            <input type="tel" class="input" id="telField" placeholder="+7 (___) ___-__-__" required>
+            <button type="submit" class="btn btn-accent" style="width: 100%;">Отправить заявку</button>
+        </form>
+        <div id="leadDone" style="display: none; text-align: center; padding: 16px 0;">
+            <strong style="color: #22c55e; font-size: 18px; display: block; margin-bottom: 6px;">Заявка принята!</strong>
+            <span style="font-size: 13px; color: var(--muted);">Мастер перезвонит вам в течение 10 минут.</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const baBox = document.getElementById('baBox');
+    const baTop = document.getElementById('baTop');
+    const baLine = document.getElementById('baLine');
+    function moveBA(e) {
+        const rect = baBox.getBoundingClientRect();
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        let pct = Math.max(5, Math.min(95, ((x - rect.left) / rect.width) * 100));
+        baTop.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        baLine.style.left = pct + '%';
+    }
+    baBox.addEventListener('mousemove', moveBA);
+    baBox.addEventListener('touchmove', moveBA);
+
+    const parts = document.querySelectorAll('.car-part');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const selectedList = document.getElementById('selectedList');
+    const totalPriceEl = document.getElementById('totalPrice');
+    let mult = 1;
+
+    function renderConfig() {
+        selectedList.innerHTML = '';
+        let sum = 0, count = 0;
+        parts.forEach(p => {
+            if (p.classList.contains('selected')) {
+                count++;
+                const price = Math.round((parseInt(p.dataset.price) * mult) / 500) * 500;
+                sum += price;
+                selectedList.innerHTML += `<li><span>${p.dataset.name}</span><span>${price.toLocaleString('ru-RU')} ₽</span></li>`;
+            }
+        });
+        if (!count) selectedList.innerHTML = '<li style="color:var(--muted); border:none;">Нажмите на детали кузова слева</li>';
+        totalPriceEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    parts.forEach(p => p.addEventListener('click', () => { p.classList.toggle('selected'); renderConfig(); }));
+    tabBtns.forEach(b => b.addEventListener('click', () => {
+        tabBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        mult = parseFloat(b.dataset.mult);
+        renderConfig();
+    }));
+
+    function applyPreset(type) {
+        const risk = ['bumper', 'lights', 'hood', 'fenders', 'mirrors'];
+        parts.forEach(p => {
+            if (type === 'clear') p.classList.remove('selected');
+            else if (type === 'full') p.classList.add('selected');
+            else p.classList.toggle('selected', risk.includes(p.dataset.id));
+        });
+        renderConfig();
+    }
+
+    function submitConfig() {
+        openModal('Фиксация расчёта', `Выбрано на сумму ${totalPriceEl.textContent}. Оставьте телефон для бронирования бокса.`);
+    }
+
+    const modalBg = document.getElementById('modalBg'), mTitle = document.getElementById('mTitle'), mSub = document.getElementById('mSub');
+    function openModal(t, s) {
+        mTitle.textContent = t; mSub.textContent = s;
+        document.getElementById('leadForm').style.display = 'block';
+        document.getElementById('leadDone').style.display = 'none';
+        modalBg.classList.add('active');
+    }
+    function closeModal() { modalBg.classList.remove('active'); }
+    modalBg.addEventListener('click', e => { if (e.target === modalBg) closeModal(); });
+    function sendLead(e) {
+        e.preventDefault();
+        document.getElementById('leadForm').style.display = 'none';
+        document.getElementById('leadDone').style.display = 'block';
+    }
+    document.getElementById('telField').addEventListener('input', function (e) {
+        let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+        if (!x[2]) { e.target.value = x[1] ? '+7 ' : ''; }
+        else { e.target.value = '+7 (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : ''); }
+    });
+    renderConfig();
+</script>
+</body>
+</html>
